@@ -1,0 +1,26 @@
+[package]
+name = "alvr_client_wave"
+version = "0.1.0"
+edition = "2021"
+authors = ["Juspertinry"]
+license = "MIT"
+description = "ALVR client frontend for HTC Vive Flow via the VIVE Wave Native SDK"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# ALVR engine crates from the vendored alvr-upstream tree, reused as-is.
+alvr_client_core = { path = "alvr-upstream/alvr/client_core" }
+alvr_common = { path = "alvr-upstream/alvr/common" }
+alvr_packets = { path = "alvr-upstream/alvr/packets" }
+alvr_session = { path = "alvr-upstream/alvr/session" }
+
+jni = "0.21"
+ndk = "0.9"
+ndk-context = "0.1"
+log = "0.4"
+android_logger = "0.14"
+
+[build-dependencies]
+bindgen = "0.70"

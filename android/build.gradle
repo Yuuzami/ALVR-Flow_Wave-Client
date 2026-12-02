@@ -1,0 +1,23 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:4.2.2'
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.7.20'
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+        maven {
+            // Wave 5.2.0 native SDK maven repo (wvr_client AAR etc.); not redistributed, see third_party/README.md
+            url "$rootDir/../third_party/wave-sdk-5.2.0/repo"
+        }
+    }
+}

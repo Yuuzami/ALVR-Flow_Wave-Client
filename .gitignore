@@ -1,0 +1,23 @@
+# Build outputs
+/target/
+/dist/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+
+# HTC VIVE Wave SDK: proprietary, must not be redistributed. See third_party/README.md.
+/third_party/*
+!/third_party/README.md
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Keys
+*.jks
+*.keystore

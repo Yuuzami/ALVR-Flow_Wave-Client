@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Network + wifi/wake lock for low-latency streaming. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Mic streaming to the PC; prompted at runtime. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <application
+        android:label="ALVR Flow"
+        android:allowBackup="false">
+        <meta-data android:name="minWaveSDKVersion" android:value="1" />
+
+        <activity android:name="life.flow.alvr.WaveActivity"
+            android:label="ALVR Flow"
+            android:launchMode="singleTask"
+            android:configChanges="density|fontScale|keyboard|keyboardHidden|layoutDirection|locale|mnc|mcc|navigation|orientation|screenLayout|screenSize|smallestScreenSize|uiMode|touchscreen"
+            android:enableVrMode="@string/wvr_vr_mode_component"
+            android:screenOrientation="landscape"
+            tools:node="replace">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="com.htc.intent.category.VRAPP" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name="com.htc.vr.sdk.VRNativeActivity" tools:node="remove" />
+
+        <meta-data android:name="com.htc.vr.content.NumDoFHmd" android:value="6DoF" />
+        <meta-data android:name="com.htc.vr.content.NumDoFController" android:value="3,6DoF" />
+        <meta-data android:name="com.htc.vr.content.NumController" android:value="0,1,2" />
+    </application>
+
+    <uses-feature android:name="wave.feature.handtracking" android:required="true" />
+    <uses-feature android:glEsVersion="0x00030000" />
+</manifest>

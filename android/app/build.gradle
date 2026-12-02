@@ -1,0 +1,50 @@
+apply plugin: 'com.android.application'
+apply from: "$rootDir/gradle_common/build_base.gradle"
+
+def rustOutput = file("$buildDir/rustOutput")
+def rustJniLibs = file("$buildDir/rustJniLibs")
+def buildRust = tasks.register('buildRust', Exec) {
+    workingDir rootProject.projectDir.parentFile
+    commandLine 'cargo', 'ndk', '-t', 'arm64-v8a', '-P', '28',
+            '-o', rustOutput.absolutePath, 'build'
+}
+def stageRust = tasks.register('stageRust', Sync) {
+    dependsOn buildRust
+    from rustOutput
+    into rustJniLibs
+    include 'arm64-v8a/libalvr_client_wave.so'
+}
+
+android {
+    defaultConfig {
+        applicationId "life.flow.alvr"
+        versionCode 1
+        versionName "0.1"
+        ndk { abiFilters 'arm64-v8a' }
+    }
+
+    // Exclude manually staged libraries so stale copies cannot override the Cargo build.
+    sourceSets {
+        main {
+            jniLibs.srcDirs = [rustJniLibs]
+        }
+    }
+
+    signingConfigs {
+        debug {}
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.debug }
+    }
+
+    namespace 'life.flow.alvr'
+    lintOptions { disable "Instantiatable" }
+}
+
+tasks.named('preBuild').configure {
+    dependsOn stageRust
+}
+
+dependencies {
+    api 'com.htc.vr:wvr_client:5.2.0'
+}
