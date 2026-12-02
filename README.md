@@ -44,6 +44,8 @@ adb uninstall life.flow.alvr
 2. In the streamer settings, enable **Controllers**, **Tracked**, **Hand skeleton** and **Hand tracking interaction**, and disable **Only touch for button emulation**. SteamVR input 2.0 can stay enabled. Restart SteamVR after changing settings that require it.
 3. Launch **ALVR Flow** on the headset, accept the microphone permission prompt, and connect to the streamer from the ALVR dashboard.
 
+To use the headset wired, add a 'Custom' Wired client type with the value `life.flow.alvr`.
+
 ### Microphone: streamer refuses to connect
 
 If the streamer **refuses the connection while microphone audio is enabled**, the problem is most likely on the **streamer side**, not in this client. The ALVR streamer rejects the connection if it cannot find a virtual audio cable (for example VB-CABLE) on the PC. Install a virtual audio cable and select it in the ALVR audio settings, or disable the microphone option. See [alvr-org/ALVR#2900](https://github.com/alvr-org/ALVR/issues/2900) for details.
